@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0b132b">
+    <title>О себе - Николай Осипенко</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+</head>
+<body>
+
+    <header>
+        <h1>Николай Осипенко</h1>
+        <p>Персональная страница: Космический энтузиаст и астроном-любитель</p>
+        <button type="button" id="theme-btn" class="action-btn theme-btn">
+            <!--Я решил добавить иконку солнца (для включения светлой темы) и инконку луны (ниже) чтобы было поинтереснее. SVG взял из открытых источников -->
+            <svg id="sun-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="5"></circle>
+                <line x1="12" y1="1" x2="12" y2="3"></line>
+                <line x1="12" y1="21" x2="12" y2="23"></line>
+                <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                <line x1="1" y1="12" x2="3" y2="12"></line>
+                <line x1="21" y1="12" x2="23" y2="12"></line>
+                <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+            </svg>
+            <!-- Иконка луны (для включения тёмной темы) -->
+            <svg id="moon-icon" class="hidden" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+            <span id="theme-text">Светлая тема</span>
+        </button>
+        <nav class="nav-menu">
+            <ul>
+                <li><a href="#about">О себе</a></li>
+                <li><a href="#skills">Навыки</a></li>
+                <li><a href="#objects">Объекты</a></li>
+                <li><a href="#gallery">Галерея</a></li>
+                <li><a href="#stats-section">Статистика API</a></li>
+                <li><a href="#workouts-section">Тренировки</a></li>
+                <li><a href="#events-section">События</a></li>
+                <li><a href="/about">Маршрут /about</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section id="about">
+            <h2>О себе</h2>
+            <div class="photo-wrapper">
+                <img src="images/Nikolay_Osipenko.jpg" 
+                     alt="Портрет Николая Осипенко" 
+                     width="200" 
+                     height="200"
+                     class="img">
+                <span class="badge">Астроном</span>
+            </div>
+        </section>
+
+        <section id="skills">
+            <h2>Мои космические навыки</h2>
+            <ul>
+                <li>Работа с любительским зеркальным телескопом системы Ньютона</li>
+                <li>Ориентирование по созвездиям и картам звёздного неба</li>
+                <li>Астрофотография и постобработка снимков глубокого космоса</li>
+                <li>3D-моделирование орбит и рельефа планет</li>
+            </ul>
+        </section>
+
+        <section id="objects">
+            <h2>Наблюдаемые объекты</h2>
+            <div class="objects-controls">
+                <button type="button" id="add-object-btn" class="action-btn">Добавить объект</button>
+                <button type="button" id="toggle-objects-btn" class="action-btn">Скрыть объекты</button>
+            </div>
+            <div id="cards-container" class="cards-container">
+                <!-- Карточки создаются и восстанавливаются через script.js -->
+            </div>
+        </section>
+
+        <section id="gallery">
+            <h2>Астрономический дашборд</h2>
+            <div class="grid-container">
+                <article class="grid-item">
+                    <h4>M42</h4>
+                    <p>Туманность Ориона</p>
+                </article>
+                <article class="grid-item">
+                    <h4>M31</h4>
+                    <p>Галактика Андромеды</p>
+                </article>
+                <article class="grid-item">
+                    <h4>M45</h4>
+                    <p>Скопление Плеяды</p>
+                </article>
+                <article class="grid-item">
+                    <h4>Марс</h4>
+                    <p>Полярные шапки</p>
+                </article>
+                <article class="grid-item">
+                    <h4>Солнце</h4>
+                    <p>Группы солнечных пятен</p>
+                </article>
+                <article class="grid-item">
+                    <h4>МКС</h4>
+                    <p>Транзит по диску Луны</p>
+                </article>
+            </div>
+        </section>
+
+        <section>
+            <h2>Вдохновляющие космические миссии</h2>
+            <p>Узнать больше о космосе можно на <a href="https://ru.wikipedia.org/wiki/Космос" target="_blank">Википедии</a>.</p>
+            <ol>
+                <li><strong>«Джеймс Уэбб»</strong> - исследование самых ранних галактик Вселенной.</li>
+                <li><strong>«Вояджер-1»</strong> - первый рукотворный аппарат, вышедший в межзвёздное пространство.</li>
+                <li><strong>Марсоход «Персеверанс»</strong> - поиск следов древней жизни на Красной планете.</li>
+                <li><strong>«Артемида»</strong> - программа по возвращению человека на Луну.</li>
+            </ol>
+        </section>
+
+        <aside>
+            <h2>Любимое созвездие: Орион</h2>
+            <p>Орион - самое красивое созвездие зимнего неба. Больше всего меня восхищает яркая звезда Бетельгейзе и знаменитая Большая туманность Ориона.</p>
+        </aside>
+
+        <!-- Секция для Лабораторной №6 (Вариант 18: Статистика посещений /api/stats) -->
+        <section id="stats-section">
+            <h2>Статистика обращений к серверу (Вариант 18)</h2>
+            <div class="card">
+                <p>Нажмите кнопку, чтобы отправить GET-запрос на маршрут <code>/api/stats</code>:</p>
+                <p id="stats-output">Запросов пока не было...</p>
+                <div class="objects-controls">
+                    <button type="button" id="load-stats-btn" class="action-btn">Запросить /api/stats</button>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- Секция для Лабораторной №7 (Вариант 18: Тренировки, CRUD + SQLite) -->
+<section id="workouts-section">
+    <h2>Тренировки (Вариант 18)</h2>
+
+    <div class="card workouts-block">
+        <h3>Добавить тренировку</h3>
+        <form id="workout-form">
+            <div>
+                <label for="workout-name">Название:</label>
+                <input type="text" id="workout-name" placeholder="Например, Утренняя пробежка" required>
+            </div>
+            <div>
+                <label for="workout-duration">Длительность (мин):</label>
+                <input type="number" id="workout-duration" placeholder="30" required>
+            </div>
+            <div>
+                <label for="workout-type">Тип:</label>
+                <select id="workout-type">
+                    <option value="cardio">cardio</option>
+                    <option value="strength">strength</option>
+                    <option value="yoga">yoga</option>
+                </select>
+            </div>
+            <div>
+                <button type="submit">Добавить тренировку</button>
+            </div>
+        </form>
+    </div>
+
+    <div class="card workouts-block">
+        <h3>Фильтр и сортировка</h3>
+        <div>
+            <label for="filter-type">Показывать тип:</label>
+            <select id="filter-type">
+                <option value="">Все</option>
+                <option value="cardio">cardio</option>
+                <option value="strength">strength</option>
+                <option value="yoga">yoga</option>
+            </select>
+        </div>
+        <div>
+            <label for="sort-order">Сортировка по длительности:</label>
+            <select id="sort-order">
+                <option value="asc">Сначала короткие</option>
+                <option value="desc">Сначала длинные</option>
+            </select>
+        </div>
+    </div>
+
+    <p id="workouts-total"></p>
+    <p id="workouts-message" class="workouts-message"></p>
+    <div id="workouts-list" class="cards-container"></div>
+</section>  
+
+        <!-- Секция для Лабораторной №8 (Вариант 18: Календарь событий с напоминаниями) -->
+        <section id="events-section">
+            <h2>Календарь событий (Вариант 18)</h2>
+
+            <!-- Сюда попадают напоминания. aria-live: скринридер зачитает новое сообщение -->
+            <div id="reminders-box" role="status" aria-live="polite"></div>
+
+            <div class="objects-controls">
+                <button type="button" id="open-event-dialog" class="action-btn">Добавить событие</button>
+            </div>
+
+            <!-- Табы: вид "Список" и вид "День" -->
+            <div class="objects-controls" role="tablist" aria-label="Вид календаря">
+                <button type="button" role="tab" id="tab-list" class="action-btn tab-btn"
+                        aria-selected="true" aria-controls="panel-list">Список</button>
+                <button type="button" role="tab" id="tab-day" class="action-btn tab-btn"
+                        aria-selected="false" aria-controls="panel-day">День</button>
+            </div>
+
+            <p id="events-message" class="workouts-message" role="status"></p>
+
+            <!-- Вкладка "Список" -->
+            <div id="panel-list" role="tabpanel" aria-labelledby="tab-list">
+                <div class="card workouts-block">
+                    <h3>Фильтр</h3>
+                    <div>
+                        <label for="events-range">Период:</label>
+                        <select id="events-range">
+                            <option value="">Все события</option>
+                            <option value="today">Сегодня</option>
+                            <option value="week">Ближайшая неделя</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="events-date">Конкретная дата:</label>
+                        <input type="date" id="events-date">
+                    </div>
+                    <div>
+                        <button type="button" id="events-reset-date" class="action-btn">Сбросить фильтр</button>
+                    </div>
+                </div>
+
+                <p id="events-count"></p>
+                <div id="events-list" class="cards-container"></div>
+            </div>
+
+            <!-- Вкладка "День" -->
+            <div id="panel-day" role="tabpanel" aria-labelledby="tab-day" class="hidden">
+                <div class="objects-controls day-nav">
+                    <button type="button" id="day-prev" class="action-btn">← Предыдущий</button>
+                    <label for="day-date" class="hidden">Выбранный день</label>
+                    <input type="date" id="day-date" class="day-input">
+                    <button type="button" id="day-next" class="action-btn">Следующий →</button>
+                    <button type="button" id="day-today" class="action-btn">Сегодня</button>
+                </div>
+                <div id="day-list" class="cards-container"></div>
+            </div>
+
+            <!-- Модальное окно: добавление и редактирование -->
+            <dialog id="event-dialog" aria-labelledby="event-dialog-title">
+                <h3 id="event-dialog-title">Новое событие</h3>
+                <form id="event-form">
+                    <div>
+                        <label for="event-title">Название:</label>
+                        <input type="text" id="event-title" maxlength="100" placeholder="Например, Наблюдение Сатурна" required>
+                    </div>
+                    <div>
+                        <label for="event-date-time">Дата и время:</label>
+                        <input type="datetime-local" id="event-date-time" required>
+                    </div>
+                    <div>
+                        <label for="event-location">Место (необязательно):</label>
+                        <input type="text" id="event-location" maxlength="100" placeholder="Например, Двор">
+                    </div>
+                    <div>
+                        <label for="event-reminder">Напомнить за (минут):</label>
+                        <input type="number" id="event-reminder" value="15" required>
+                    </div>
+
+                    <p id="event-error" class="event-error" role="alert"></p>
+
+                    <div class="objects-controls">
+                        <button type="submit" class="action-btn">Сохранить</button>
+                        <button type="button" id="event-cancel" class="action-btn">Отмена</button>
+                    </div>
+                </form>
+            </dialog>
+        </section>
+
+        <section id="contact" class="form-section">
+            <h2>Форма обратной связи</h2>
+            <form action="#" method="post">
+                <div>
+                    <label for="userName">Ваше имя:</label>
+                    <input type="text" id="userName" name="userName" placeholder="Ваше имя" required>
+                </div>
+                <div>
+                    <label for="userEmail">Ваш Email:</label>
+                    <input type="email" id="userEmail" name="userEmail" placeholder="Ваш Email" required>
+                </div>
+                <div>
+                    <label for="userMessage">Ваше сообщение или вопрос:</label>
+                    <textarea id="userMessage" name="userMessage" rows="4" placeholder="Ваше сообщение или вопрос о космосе..." required></textarea>
+                </div>
+                <div>
+                    <button type="submit">Отправить</button>
+                </div>
+            </form>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Николай Осипенко. Все права защищены.</p>
+    </footer>
+
+    <script src="script.js"></script>
+    <script src="workouts-client.js"></script>
+    <script src="script.js"></script>
+    <script src="workouts-client.js"></script>
+    <script src="events-client.js"></script>
+</body>
+</html>

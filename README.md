@@ -36,7 +36,7 @@ HTML5, CSS3, JavaScript (ES6+), Node.js, Express, SQLite (better-sqlite3), DevTo
 | `index.html`, `style.css` | разметка и оформление |
 | `manifest.json`, `sw.js` | PWA: манифест и Service Worker |
 
-## ER-диаграмма
+## Структура БД
 
 ```mermaid
 erDiagram
